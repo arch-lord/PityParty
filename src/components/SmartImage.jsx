@@ -1,20 +1,30 @@
 import { useEffect, useState } from "react";
 
+function resolveAssetUrl(url) {
+  if (!url) return url;
+  if (url.startsWith("/") && !url.startsWith("//")) {
+    return `${import.meta.env.BASE_URL}${url.slice(1)}`;
+  }
+  return url;
+}
+
 export default function SmartImage({
   src,
   fallbackSrc,
   alt,
   className = "",
 }) {
-  const [currentSrc, setCurrentSrc] = useState(src || fallbackSrc);
+  const resolvedSrc = resolveAssetUrl(src);
+  const resolvedFallback = resolveAssetUrl(fallbackSrc);
+  const [currentSrc, setCurrentSrc] = useState(resolvedSrc || resolvedFallback);
 
   useEffect(() => {
-    setCurrentSrc(src || fallbackSrc);
-  }, [src, fallbackSrc]);
+    setCurrentSrc(resolvedSrc || resolvedFallback);
+  }, [resolvedSrc, resolvedFallback]);
 
   const handleError = () => {
-    if (fallbackSrc && currentSrc !== fallbackSrc) {
-      setCurrentSrc(fallbackSrc);
+    if (resolvedFallback && currentSrc !== resolvedFallback) {
+      setCurrentSrc(resolvedFallback);
     }
   };
 
