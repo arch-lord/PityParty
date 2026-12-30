@@ -1,0 +1,140 @@
+{
+  "id": "genshin",
+  "name": "Genshin Impact",
+  "status": "live",
+  "source": {
+    "name": "paimon.moe (GitHub)",
+    "url": "https://paimon.moe/timeline"
+  },
+  "lastUpdated": "2026-12-31T03:44:37+05:30",
+  "version": "7.3",
+  "versionStart": "2026-12-16T06:00:00+08:00",
+  "versionEnd": "2027-01-26T14:59:59+08:00",
+  "serverLabel": "Asia (UTC+8)",
+  "resetHour": 1,
+  "resetMinute": 30,
+  "livestreamDaysBeforeEnd": 11,
+  "recurring": [
+    {
+      "name": "Imaginarium Theater",
+      "icon": "🎭",
+      "type": "season",
+      "start": "2026-12-01T04:00:00+08:00",
+      "end": "2027-01-01T04:00:00+08:00",
+      "color": "#777df3",
+      "description": "Required Elemental Types: Pyro, Hydro, and Geo.\nOpening Characters: Arlecchino, Bennett, Furina, Xingqiu, Navia, and Illuga.\nSpecial Guest Stars: Chasca, Varesa, Kinich, and Iansan.",
+      "image": "/images/endgame/genshin-imaginarium-theater.png"
+    },
+    {
+      "name": "Spiral Abyss",
+      "icon": "🌀",
+      "type": "season",
+      "start": "2026-12-16T04:00:00+08:00",
+      "end": "2027-01-16T04:00:00+08:00",
+      "color": "#4299E1",
+      "description": "When a character deals Stellar-Conduct or Stellar Swirl DMG on an opponent, they gain 1 stack count, and when the stack count reaches 6, a shockwave is unleashed at the opponent's position, dealing True DMG and consuming all stack counts at the same time. Up to 1 stack count can be gained every 0.1s. A shockwave can be unleashed this way every 6s.",
+      "image": "/images/endgame/genshin-spiral-abyss.jpg"
+    },
+    {
+      "name": "Stygian Onslaught",
+      "icon": "⚔️",
+      "type": "season",
+      "start": "2026-12-23T10:00:00+08:00",
+      "end": "2027-01-26T03:59:59+08:00",
+      "color": "#f97fdf",
+      "description": null,
+      "image": "/images/endgame/genshin-stygian-onslaught.png"
+    }
+  ],
+  "banners": [
+    {
+      "name": "Darkest Night Turns to Dawn - Anastasya Banner",
+      "type": "character",
+      "start": "2026-12-16T06:00:00+08:00",
+      "end": "2027-01-05T17:59:59+08:00",
+      "color": "#e0ffff",
+      "url": "https://www.hoyolab.com/article/47788145",
+      "image": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/main/static/images/events/Darkest%20Night%20Turns%20to%20Dawn%201.png",
+      "version": "7.3",
+      "featured": [
+        "anastasya",
+        "danica"
+      ],
+      "featuredRare": [
+        "alyosha",
+        "layla",
+        "sucrose"
+      ]
+    },
+    {
+      "name": "In the Pale Star's Service - Danica Banner",
+      "type": "character",
+      "start": "2026-12-16T06:00:00+08:00",
+      "end": "2027-01-05T17:59:59+08:00",
+      "color": "#95d8e2",
+      "url": "https://www.hoyolab.com/article/47788145",
+      "image": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/main/static/images/events/In%20the%20Pale%20Stars%20Service%201.png",
+      "version": "7.3",
+      "featured": [
+        "anastasya",
+        "danica"
+      ],
+      "featuredRare": [
+        "alyosha",
+        "layla",
+        "sucrose"
+      ]
+    },
+    {
+      "name": "Epitome Invocation - Weapon Banner",
+      "type": "weapon",
+      "start": "2026-12-16T06:00:00+08:00",
+      "end": "2027-01-05T17:59:59+08:00",
+      "color": "#ffb169",
+      "url": "https://www.hoyolab.com/article/47788145",
+      "image": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/main/static/images/events/Epitome%20Invocation%20109.png"
+    }
+  ],
+  "events": [
+    {
+      "name": "The World She Loves",
+      "category": "event",
+      "start": "2026-12-16T06:00:00+08:00",
+      "end": "2027-01-26T14:59:59+08:00",
+      "color": "#97c8db",
+      "url": "https://www.hoyolab.com/article/47788142",
+      "description": null,
+      "image": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/main/static/images/events/The%20World%20She%20Loves.png"
+    },
+    {
+      "name": "Battle Pass - Bequeathed Bounty",
+      "category": "battle-pass",
+      "start": "2026-12-16T06:00:00+08:00",
+      "end": "2027-01-25T03:59:59+08:00",
+      "color": "#cea6c8",
+      "url": "https://www.hoyolab.com/article/47788213",
+      "description": null,
+      "image": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/main/static/images/events/Bequeathed%20Bounty.webp"
+    },
+    {
+      "name": "A Study in Divergence",
+      "category": "event",
+      "start": "2026-12-18T10:00:00+08:00",
+      "end": "2026-12-28T03:59:59+08:00",
+      "color": "#ddcbca",
+      "url": "https://www.hoyolab.com/article/47788213",
+      "description": null,
+      "image": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/main/static/images/events/A%20Study%20in%20Divergence%20tmp.webp"
+    },
+    {
+      "name": "The Wind's Refrain, the Flower's Name",
+      "category": "event",
+      "start": "2026-12-31T10:00:00+08:00",
+      "end": "2027-01-18T03:59:59+08:00",
+      "color": "#efd9a8",
+      "url": "https://www.hoyolab.com/article/47788213",
+      "description": null,
+      "image": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/main/static/images/events/The%20Winds%20Refrain%20tmp.webp"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "ananta",
+  "name": "Ananta",
+  "status": "coming-soon",
+  "source": null,
+  "lastUpdated": null,
+  "version": "Coming Soon",
+  "versionStart": null,
+  "versionEnd": null,
+  "serverLabel": "TBA",
+  "resetHour": 1,
+  "resetMinute": 30,
+  "livestreamDaysBeforeEnd": 10,
+  "recurring": [],
+  "banners": [],
+  "events": []
+}

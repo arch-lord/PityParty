@@ -1,0 +1,17 @@
+{
+  "id": "wwm",
+  "name": "Where Winds Meet",
+  "status": "coming-soon",
+  "source": null,
+  "lastUpdated": null,
+  "version": "Coming Soon",
+  "versionStart": null,
+  "versionEnd": null,
+  "serverLabel": "TBA",
+  "resetHour": 2,
+  "resetMinute": 30,
+  "livestreamDaysBeforeEnd": 10,
+  "recurring": [],
+  "banners": [],
+  "events": []
+}

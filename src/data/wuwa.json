@@ -1,0 +1,342 @@
+{
+  "id": "wuwa",
+  "name": "Wuthering Waves",
+  "status": "live",
+  "source": {
+    "name": "WuWa Tracker",
+    "url": "https://wuwatracker.com/timeline"
+  },
+  "lastUpdated": "2026-12-31T03:44:39+05:30",
+  "version": "4.0",
+  "versionStart": "2026-12-22T11:00:00+08:00",
+  "versionEnd": "2027-02-01T11:59:59+08:00",
+  "serverLabel": "Asia / SEA (UTC+8)",
+  "resetHour": 4,
+  "resetMinute": 0,
+  "livestreamDaysBeforeEnd": 11,
+  "recurring": [
+    {
+      "name": "Endstate Matrix",
+      "start": "2026-12-26T10:00:00+08:00",
+      "end": "2027-02-01T13:59:59+08:00",
+      "color": "#8B3B52",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "description": "In Endstate Matrix, deploy Resonators and select a Power Circuit before starting a high-difficulty challenge. Endstate Matrix progresses through Challenge Cycles. Each Challenge Cycle spans across multiple Challenge Phases, which reset with version updates. Rewards are offered independently for Challenge Cycles and Challenge Phases.",
+      "image": "/images/endgame/wuwa-endstate-matrix.png",
+      "icon": "🧩",
+      "type": "season"
+    },
+    {
+      "name": "Tower of Adversity: Hazard Revisited",
+      "start": "2026-12-07T04:00:00+08:00",
+      "end": "2027-01-04T03:59:00+08:00",
+      "color": "#18235f",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/3128",
+      "description": null,
+      "image": "/images/endgame/wuwa-tower-of-adversity.png",
+      "icon": "🗼",
+      "type": "season"
+    },
+    {
+      "name": "Tower of Adversity: Hazard Revisited",
+      "start": "2027-01-04T04:00:00+08:00",
+      "end": "2027-02-01T03:59:00+08:00",
+      "color": "#18235f",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/3128",
+      "description": null,
+      "image": "/images/endgame/wuwa-tower-of-adversity.png",
+      "icon": "🗼",
+      "type": "season"
+    },
+    {
+      "name": "Whimpering Wastes",
+      "start": "2026-12-21T03:59:59+08:00",
+      "end": "2027-01-18T03:59:59+08:00",
+      "color": "#313042",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/2094",
+      "description": "Assemble unique lineups and equip distinct Tokens to conquer challenging levels.",
+      "image": "/images/endgame/wuwa-whimpering-wastes.jpg",
+      "icon": "🌌",
+      "type": "season"
+    },
+    {
+      "name": "Whimpering Wastes",
+      "start": "2027-01-18T03:59:59+08:00",
+      "end": "2027-02-15T03:59:59+08:00",
+      "color": "#313042",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/2094",
+      "description": "Assemble unique lineups and equip distinct Tokens to conquer challenging levels.",
+      "image": "/images/endgame/wuwa-whimpering-wastes.jpg",
+      "icon": "🌌",
+      "type": "season"
+    }
+  ],
+  "banners": [
+    {
+      "name": "Skull Thrasher Rebecca Weapon Banner",
+      "type": "weapon",
+      "start": "2026-12-22T11:00:00+08:00",
+      "end": "2027-02-01T11:59:59+08:00",
+      "color": "#BE66A1",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/3-4-rebecca-weapon-banner.png"
+    },
+    {
+      "name": "Spectral Lucy Weapon Banner",
+      "type": "weapon",
+      "start": "2026-12-22T11:00:00+08:00",
+      "end": "2027-02-01T11:59:59+08:00",
+      "color": "#5680DB",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/3-4-lucy-weapon-banner.png"
+    },
+    {
+      "name": "Rekindled Embers of Rage Rebecca Banner",
+      "type": "character",
+      "start": "2026-12-22T11:00:00+08:00",
+      "end": "2027-02-01T11:59:59+08:00",
+      "color": "#327989",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/3-4-rebecca-banner.png"
+    },
+    {
+      "name": "Dreaming Upon the Moon Lucy Banner",
+      "type": "character",
+      "start": "2026-12-22T11:00:00+08:00",
+      "end": "2027-02-01T11:59:59+08:00",
+      "color": "#8F75CC",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/3-4-lucy-banner.png"
+    },
+    {
+      "name": "Starfield Calibrator Mornye Weapon Banner",
+      "type": "weapon",
+      "start": "2026-12-22T11:00:00+08:00",
+      "end": "2027-01-14T09:59:59+08:00",
+      "color": "#272A92",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/3-6-mornye-weapon-banner.png"
+    },
+    {
+      "name": "Distant May the Starlights Be Mornye Banner",
+      "type": "character",
+      "start": "2026-12-22T11:00:00+08:00",
+      "end": "2027-01-14T09:59:59+08:00",
+      "color": "#052AE4",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/3-6-mornye-banner.png"
+    },
+    {
+      "name": "Everbright Polestar Aemeath Weapon Banner",
+      "type": "weapon",
+      "start": "2026-12-22T11:00:00+08:00",
+      "end": "2027-01-14T09:59:59+08:00",
+      "color": "#298FB7",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/4-0-aemeath-weapon.png"
+    },
+    {
+      "name": "Take Flight in Spring Aemeath Banner",
+      "type": "character",
+      "start": "2026-12-22T11:00:00+08:00",
+      "end": "2027-01-14T09:59:59+08:00",
+      "color": "#B46E92",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/3-5-aemeath-banner.png"
+    },
+    {
+      "name": "Nightmare's Desire Anna Weapon Banner",
+      "type": "weapon",
+      "start": "2026-12-22T11:00:00+08:00",
+      "end": "2027-01-14T09:59:59+08:00",
+      "color": "#D9467C",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/4-0-anna-weapon-banner.png"
+    },
+    {
+      "name": "Night Drowned in Crimson Anna Banner",
+      "type": "character",
+      "start": "2026-12-22T11:00:00+08:00",
+      "end": "2027-01-14T09:59:59+08:00",
+      "color": "#971013",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/night-drowned-in-crimson-anna-banner.png"
+    },
+    {
+      "name": "Forged Dwarf Star Denia Weapon Banner",
+      "type": "weapon",
+      "start": "2027-01-14T10:00:00+08:00",
+      "end": "2027-02-01T11:59:59+08:00",
+      "color": "#1D3FB6",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/3-6-denia-weapon-banner.png"
+    },
+    {
+      "name": "False Promise for Tomorrow Denia Banner",
+      "type": "character",
+      "start": "2027-01-14T10:00:00+08:00",
+      "end": "2027-02-01T11:59:59+08:00",
+      "color": "#A27282",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/3-6-denia-banner.png"
+    },
+    {
+      "name": "Glint of Clouds Qingxiao Weapon Banner",
+      "type": "weapon",
+      "start": "2027-01-14T10:00:00+08:00",
+      "end": "2027-02-01T11:59:59+08:00",
+      "color": "#39AAB5",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/4-0-qingxiao-weapon-banner.png"
+    },
+    {
+      "name": "Wind of Transcendence Qingxiao Banner",
+      "type": "character",
+      "start": "2027-01-14T10:00:00+08:00",
+      "end": "2027-02-01T11:59:59+08:00",
+      "color": "#4B91AC",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/3-6-qingxiao-banner.png"
+    },
+    {
+      "name": "Meow Lucielle Weapon Banner",
+      "type": "weapon",
+      "start": "2027-01-14T10:00:00+08:00",
+      "end": "2027-02-01T11:59:59+08:00",
+      "color": "#9F875B",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/4-0-meow-banner.png"
+    },
+    {
+      "name": "Aubade of Sands and Tears Lucielle Banner",
+      "type": "character",
+      "start": "2027-01-14T10:00:00+08:00",
+      "end": "2027-02-01T11:59:59+08:00",
+      "color": "#C96F35",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/4-0-lucielle-banner.png"
+    }
+  ],
+  "events": [
+    {
+      "name": "Pioneer Podcast",
+      "start": "2026-12-22T11:00:00+08:00",
+      "end": "2027-02-01T03:59:59+08:00",
+      "color": "#8B4029",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "description": "During Pioneer Podcast, you can obtain Podcast EXP by completing Podcast Tasks to increase the Podcast Level and win various rewards.",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/4-0-pioneer-podcast.png",
+      "category": "battle-pass"
+    },
+    {
+      "name": "Sweetdream Tuning",
+      "start": "2026-12-22T11:00:00+08:00",
+      "end": "2027-02-01T11:59:59+08:00",
+      "color": "#2A0D07",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "description": "During the event, your Collab Convene attempts are tallied. When the tally reaches specific milestones, you can claim the corresponding rewards.",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/sweetdream-tuning.png",
+      "category": "event"
+    },
+    {
+      "name": "Federation: An Invitation",
+      "start": "2026-12-22T11:00:00+08:00",
+      "end": "2027-02-01T11:59:59+08:00",
+      "color": "#887D3B",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "description": "Progress through Main Quest Chapter V Act I 'Rustbone's Plaint\" during the event to earn Astrite rewards. Complete all tasks to claim every reward.",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/new-fed-an-invitation.png",
+      "category": "event"
+    },
+    {
+      "name": "Gifts of Wilderness 7-Day Login Event",
+      "start": "2026-12-22T11:00:00+08:00",
+      "end": "2027-02-01T03:59:59+08:00",
+      "color": "#C36B57",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "description": "During the event, log in to claim the day's login rewards from the event page.",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/gifts-of-wilderness.png",
+      "category": "login-event"
+    },
+    {
+      "name": "Square Up: Game of Fate Leisure Event",
+      "start": "2026-12-22T11:00:00+08:00",
+      "end": "2027-02-01T11:59:59+08:00",
+      "color": "#5C472C",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "description": "In Square Up: Game of Fate, use your Squares to challenge opponents. Defeat Ranked Match contenders to raise your Fate Level and earn new Squares, TD Emblems, and Curios to strengthen your builds.",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/square-up-game-of-fate.png",
+      "category": "event"
+    },
+    {
+      "name": "Behold, New Federation's Tomorrow!",
+      "start": "2026-12-22T11:00:00+08:00",
+      "end": "2027-02-01T03:59:59+08:00",
+      "color": "#856153",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "description": "Log in to the game after Version 4.0 goes live and claim the following rewards via in-game mail.",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/behold-new-federations-tomorrow.png",
+      "category": "event"
+    },
+    {
+      "name": "Traces of the Past Leisure Event",
+      "start": "2026-12-31T04:00:00+08:00",
+      "end": "2027-01-14T03:59:59+08:00",
+      "color": "#444AA0",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "description": "Once the event begins, Lucilla will send 2 commissions daily.\n\nEach commission includes a photo. Use it to guess where it was taken on the map. The closer your guess, the higher your score, up to 100 points. You can guess as many times as you like.",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/traces-of-the-past.png",
+      "category": "event"
+    },
+    {
+      "name": "[Bountiful Crescendo] Limited-Time Material Double Drop Event",
+      "start": "2027-01-07T04:00:00+08:00",
+      "end": "2027-01-14T03:59:59+08:00",
+      "color": "#272C38",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "description": "Spend Waveplates to claim double rewards after completing a Simulation or Forgery Challenge.",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/bountiful-crescendo-limited-time-material-double-drop-event.png",
+      "category": "double-rewards"
+    },
+    {
+      "name": "Sync Simulation Combat Event",
+      "start": "2027-01-14T10:00:00+08:00",
+      "end": "2027-02-01T03:59:59+08:00",
+      "color": "#2E3248",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "description": "In Sync Simulation, Resonators and the Strider Mechsuit gain Sync Rate and fill their respective gauges by dealing DMG to enemies.\n\nFill both gauges to raise the Sync Level. Each level grants different buffs to help you clear the challenge.",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/sync-simulation.png",
+      "category": "event"
+    },
+    {
+      "name": "Dream in the Shell Limited-Time Login Event",
+      "start": "2027-01-14T10:00:00+08:00",
+      "end": "2027-02-01T03:59:59+08:00",
+      "color": "#535A6E",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "description": "After the event begins, log in to the game daily to claim your daily sign-in rewards.",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/dream-in-the-shell.png",
+      "category": "login-event"
+    },
+    {
+      "name": "Beyond the Waves: Sierra Buffalo Featured Exploration Event",
+      "start": "2027-01-21T04:00:00+08:00",
+      "end": "2027-02-01T03:59:59+08:00",
+      "color": "#372E2B",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "description": "During the event, you can complete event tasks once per day to obtain a set number of Adventure Logs. Each Adventure Log can be exchanged for an Adventure Package.",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/beyond-the-waves-sierra-buffalo.png",
+      "category": "event"
+    },
+    {
+      "name": "[Chord Cleansing] Limited-Time Echo Double Drop Event",
+      "start": "2027-01-25T04:00:00+08:00",
+      "end": "2027-02-01T03:59:59+08:00",
+      "color": "#3B4348",
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+      "description": "Spend Waveplates to claim double rewards after completing a Tacet Suppression challenge.",
+      "image": "https://wuwatracker.com/api/event-cover-images/file/chord-cleansing-limited-time-double-drop-event.png",
+      "category": "double-rewards"
+    }
+  ]
+}

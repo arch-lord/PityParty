@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1c1528"/>
+      <stop offset="100%" stop-color="#162032"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="240" fill="url(#bg)"/>
+  <rect width="640" height="240" fill="url(#glow)"/>
+  <path d="M320 56l44 26v52l-44 26-44-26V82z" stroke="#c084fc" stroke-width="3.5" opacity="0.85"/>
+  <circle cx="320" cy="108" r="14" stroke="#c084fc" stroke-width="3" opacity="0.85"/>
+  <text x="320" y="196" text-anchor="middle" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="3">ENDGAME</text>
+</svg>
