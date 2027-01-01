@@ -1,13 +1,12 @@
+import { getGameTheme } from "@shared/data/themes";
+import { makeChecklistKey } from "@shared/hooks/useChecklist";
+import { getTimeRemaining } from "@shared/utils/countdown";
+import { getEventStatus } from "@shared/utils/eventStatus";
 import { Check, Clock, Maximize2 } from "lucide-react";
 import { useMemo } from "react";
-import { getGameTheme } from "../data/themes";
-import { makeChecklistKey } from "../hooks/useChecklist";
-import { getTimeRemaining } from "../utils/countdown";
-import { getEventStatus } from "../utils/eventStatus";
 
 /**
- * Ultra-compact widget layout (`?view=widget`) built for phone home-screen
- * shortcuts, Android/KWGT WebViews, foldable split-panes & TV corner panels.
+ * Ultra-compact widget layout (`?view=widget`) inside the standalone PWA app.
  */
 export default function EndingSoonWidget({
   games,
@@ -57,10 +56,10 @@ export default function EndingSoonWidget({
           <button
             className="widget-expand-btn"
             onClick={onExpandFull}
-            title="Open full dashboard"
+            title="Open PWA app"
           >
             <Maximize2 size={13} />
-            <span>Full App</span>
+            <span>Open App</span>
           </button>
         </div>
 
@@ -76,7 +75,9 @@ export default function EndingSoonWidget({
                 <div
                   key={key}
                   className={`widget-row ${critical ? "is-critical" : ""}`}
-                  style={{ borderLeftColor: critical ? "#f87171" : theme.beamPrimary }}
+                  style={{
+                    borderLeftColor: critical ? "#f87171" : theme.beamPrimary,
+                  }}
                 >
                   <div className="widget-row-main">
                     <div className="widget-row-meta">

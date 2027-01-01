@@ -1,0 +1,389 @@
+/* ============================================================
+   STANDALONE PWA APP STYLES (Phones, Z Fold 8 Ultra, Tablets & TVs)
+   Completely separated from the main PityParty desktop website.
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+  --accent: #f0c36d;
+  --accent-2: #5eead4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #05070c;
+  color: #f8fafc;
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.pwa-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  background: radial-gradient(circle at 20% 0%, #141d38, #05070c 60%);
+}
+
+.pwa-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: max(14px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right)) 14px
+    max(16px, env(safe-area-inset-left));
+  background: rgba(7, 10, 20, 0.85);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pwa-logo {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+  color: #f0c36d;
+}
+
+.pwa-sub {
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+.pwa-widget-link {
+  border: 1px solid rgba(240, 195, 109, 0.45);
+  background: rgba(240, 195, 109, 0.14);
+  color: #f0c36d;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.pwa-main {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 18px max(16px, env(safe-area-inset-right)) 24px
+    max(16px, env(safe-area-inset-left));
+}
+
+.pwa-heading {
+  margin: 0 0 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.25rem;
+}
+
+.pwa-subhead {
+  margin: 22px 0 10px;
+  font-size: 0.95rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.pwa-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.pwa-card {
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 4px solid #38bdf8;
+  background: rgba(12, 16, 30, 0.86);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pwa-card.is-critical {
+  border-color: rgba(248, 113, 113, 0.55);
+  background: rgba(48, 14, 18, 0.65);
+}
+
+.pwa-card.is-done {
+  opacity: 0.58;
+}
+
+.pwa-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pwa-chip {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.pwa-card-title {
+  margin: 0;
+  font-size: 1rem;
+  color: #f8fafc;
+}
+
+.pwa-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pwa-date {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  margin: 0 0 8px;
+}
+
+.pwa-done-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  min-height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pwa-done-btn.checked {
+  background: rgba(16, 185, 129, 0.28);
+}
+
+.pwa-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: rgba(8, 11, 22, 0.94);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px env(safe-area-inset-right)
+    max(10px, env(safe-area-inset-bottom)) env(safe-area-inset-left);
+}
+
+.pwa-bottom-nav button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 48px;
+  border: 0;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pwa-bottom-nav button.active {
+  color: #f0c36d;
+}
+
+/* Crisp D-pad / TV remote focus rings */
+button:focus-visible {
+  outline: 3px solid #5eead4;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(94, 234, 212, 0.25);
+}
+
+/* Foldables (Z Fold 8 Ultra unfolded) & Tablets */
+@media (min-width: 720px) {
+  .pwa-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Smart TVs & 4K screens */
+@media (min-width: 1920px) {
+  html {
+    font-size: 19px;
+  }
+
+  .pwa-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .pwa-main {
+    max-width: 1760px;
+    padding: 36px 72px;
+  }
+}
+
+/* Compact Widget View */
+.widget-shell {
+  min-height: 100vh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: max(14px, env(safe-area-inset-top))
+    max(14px, env(safe-area-inset-right))
+    max(14px, env(safe-area-inset-bottom))
+    max(14px, env(safe-area-inset-left));
+  background: radial-gradient(circle at 20% 10%, #141e38, #05070c 68%);
+}
+
+.widget-card {
+  width: min(440px, 100%);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(10, 14, 26, 0.9);
+  backdrop-filter: blur(20px);
+  padding: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.widget-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.widget-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #f0c36d;
+}
+
+.widget-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f8fafc;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.widget-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.widget-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-left: 3px solid #38bdf8;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.widget-row.is-critical {
+  border-color: rgba(248, 113, 113, 0.5);
+  background: rgba(220, 38, 38, 0.12);
+}
+
+.widget-row-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.widget-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.widget-row-name {
+  font-size: 0.88rem;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.widget-row-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.widget-timer {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #fbbf24;
+}
+
+.widget-timer.crit {
+  color: #f87171;
+}
+
+.widget-check-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.widget-empty {
+  text-align: center;
+  padding: 20px 10px;
+  color: #6ee7b7;
+  font-size: 0.9rem;
+}

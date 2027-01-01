@@ -6,7 +6,7 @@
     "name": "paimon.moe (GitHub)",
     "url": "https://paimon.moe/timeline"
   },
-  "lastUpdated": "2027-01-01T19:34:31+05:30",
+  "lastUpdated": "2027-01-01T22:36:25+05:30",
   "version": "7.3",
   "versionStart": "2026-12-16T06:00:00+08:00",
   "versionEnd": "2027-01-26T14:59:59+08:00",
@@ -15,6 +15,16 @@
   "resetMinute": 30,
   "livestreamDaysBeforeEnd": 11,
   "recurring": [
+    {
+      "name": "Imaginarium Theater",
+      "icon": "🎭",
+      "type": "season",
+      "start": "2027-01-01T04:00:00+08:00",
+      "end": "2027-02-01T04:00:00+08:00",
+      "color": "#777df3",
+      "description": "Monthly reset cycle (schedule auto-generated until paimon.moe publishes this month's lineup).",
+      "image": "/images/endgame/genshin-imaginarium-theater.png"
+    },
     {
       "name": "Spiral Abyss",
       "icon": "🌀",

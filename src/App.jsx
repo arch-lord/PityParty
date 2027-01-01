@@ -10,7 +10,6 @@ import ComingSoonCard from "./components/ComingSoonCard";
 import CustomCursor from "./components/CustomCursor";
 import DetailModal from "./components/DetailModal";
 import EndingSoonPage from "./components/EndingSoonPage";
-import EndingSoonWidget from "./components/EndingSoonWidget";
 import EventList from "./components/EventList";
 import GameHeader from "./components/GameHeader";
 import GameTabs from "./components/GameTabs";
@@ -31,7 +30,6 @@ import "./styles/micro.css";
 import "./styles/awwwards.css";
 import "./styles/phase2.css";
 import "./styles/endingSoon.css";
-import "./styles/pwa.css";
 import "./App.css";
 
 const FILTERS = [
@@ -58,12 +56,7 @@ function formatClock(date) {
 
 function App() {
   const [selectedGame, setSelectedGame] = useState(0);
-  const [pageMode, setPageMode] = useState(() => {
-    const param = new URLSearchParams(window.location.search).get("view");
-    if (param === "ending-soon") return "ending-soon";
-    if (param === "widget") return "widget";
-    return "game";
-  });
+  const [pageMode, setPageMode] = useState("game"); // "game" | "ending-soon"
   const [view, setView] = useState("timeline");
   const [filter, setFilter] = useState("ACTIVE");
   const [now, setNow] = useState(() => new Date());
@@ -73,7 +66,6 @@ function App() {
   const [selection, setSelection] = useState(null);
   const { isDone, toggleDone } = useChecklist();
 
-  // Live ticking clock
   useEffect(() => {
     const timer = setInterval(() => {
       setNow(new Date());
@@ -81,7 +73,6 @@ function App() {
     return () => clearInterval(timer);
   }, []);
 
-  // Lenis inertial smooth scrolling
   useEffect(() => {
     if (!motionEnabled) return;
     const lenis = new Lenis({
@@ -103,7 +94,6 @@ function App() {
     };
   }, [motionEnabled]);
 
-  // Global keyboard shortcuts
   useEffect(() => {
     const onKey = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
@@ -131,7 +121,6 @@ function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
-  // Live unchecked count of items ending in ≤ 7 days across ALL live games
   const ending7dCount = useMemo(() => {
     const nowMs = now.getTime();
     let count = 0;
@@ -158,21 +147,6 @@ function App() {
   const theme = getGameTheme(game.id);
   const scrollProgress = useScrollProgress();
   const hasGenshinDb = game.id === "genshin";
-
-  // Dedicated ultra-lightweight phone/TV widget mode (`?view=widget`)
-  if (pageMode === "widget") {
-    return (
-      <EndingSoonWidget
-        games={games}
-        isDone={isDone}
-        toggleDone={toggleDone}
-        onExpandFull={() => {
-          window.history.replaceState({}, "", window.location.pathname);
-          setPageMode("ending-soon");
-        }}
-      />
-    );
-  }
 
   return (
     <MotionConfig reducedMotion="never">
@@ -410,9 +384,8 @@ function App() {
                           <span className="pill-soon large">Coming Soon</span>
                           <h3>{game.name} Items Database</h3>
                           <p className="muted">
-                            Genshin Impact is live now with 523 items &amp; 120
-                            domain-scheduled materials. WuWa Tracker wiki sync is
-                            up next!
+                            Genshin Impact is live now with 523 items &amp; 235
+                            weapons. WuWa Tracker wiki sync is up next!
                           </p>
                         </div>
                       ))}

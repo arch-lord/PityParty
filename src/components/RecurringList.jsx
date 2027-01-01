@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
+import { useMemo } from "react";
 import { makeChecklistKey } from "../hooks/useChecklist";
 import { handleCardTiltMove, resetCardTilt } from "../utils/cardEffects";
 import { getTimeRemaining } from "../utils/countdown";
@@ -21,7 +22,48 @@ export default function RecurringList({
   isDone,
   toggleDone,
 }) {
-  if (!items || items.length === 0) {
+  // Show ONE card per endgame mode (active cycle, or soonest upcoming if none
+  // is active) and note the next cycle's start date neatly inside the card.
+  const displayItems = useMemo(() => {
+    const groups = new Map();
+    (items || []).forEach((item) => {
+      const key = item.name.toLowerCase();
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(item);
+    });
+
+    const collapsed = [];
+    groups.forEach((cycles) => {
+      const sorted = [...cycles].sort((a, b) =>
+        String(a.start || "").localeCompare(String(b.start || ""))
+      );
+      const active = sorted.find(
+        (c) => c.start && c.end && getEventStatus(c.start, c.end) === "ACTIVE"
+      );
+      const primary =
+        active ||
+        sorted.find(
+          (c) =>
+            c.start && c.end && getEventStatus(c.start, c.end) === "UPCOMING"
+        ) ||
+        sorted[0];
+      const nextCycle = sorted.find(
+        (c) =>
+          c !== primary &&
+          c.start &&
+          primary.start &&
+          new Date(c.start) > new Date(primary.start)
+      );
+      collapsed.push({
+        ...primary,
+        nextStart: nextCycle?.start || null,
+      });
+    });
+
+    return collapsed;
+  }, [items]);
+
+  if (displayItems.length === 0) {
     return (
       <section className="section">
         <h3>Endgame &amp; Recurring</h3>
@@ -34,10 +76,10 @@ export default function RecurringList({
     <section className="section">
       <h3>
         Endgame &amp; Recurring{" "}
-        <span className="section-count">{items.length}</span>
+        <span className="section-count">{displayItems.length}</span>
       </h3>
       <div className="card-grid">
-        {items.map((content, index) => {
+        {displayItems.map((content, index) => {
           const status =
             content.start && content.end
               ? getEventStatus(content.start, content.end)
@@ -132,6 +174,12 @@ export default function RecurringList({
                   {status === "UPCOMING" && (
                     <p className="upcoming-timer">
                       <strong>Starts In:</strong> {getTimeUntil(content.start)}
+                    </p>
+                  )}
+                  {content.nextStart && (
+                    <p className="muted" style={{ fontSize: "0.78rem" }}>
+                      <strong>Next Cycle:</strong>{" "}
+                      {formatDateTime(content.nextStart)}
                     </p>
                   )}
                 </div>

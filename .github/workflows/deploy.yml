@@ -37,10 +37,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build for GitHub Pages
+      - name: Build standalone website (/PityParty/)
         env:
           VITE_BASE: /PityParty/
         run: npm run build
+
+      - name: Build separate PWA app (/PityParty/pwa/)
+        env:
+          VITE_PWA_BASE: /PityParty/pwa/
+        run: npm run build:pwa
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
