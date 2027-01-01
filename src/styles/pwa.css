@@ -1,0 +1,258 @@
+/* ============================================================
+   PWA, SAFE-AREA, FOLDABLE, SMART TV & COMPACT WIDGET STYLES
+   Tested breakpoints:
+     - Compact phones (Nord 4, Realme Note 9, OnePlus 15/16, S26/S27 Ultra)
+     - Foldables & tablets (Z Fold 8 Ultra unfolded: 768px–1180px)
+     - Smart TVs / 4K displays (>= 1920px, D-pad remote focus rings)
+   ============================================================ */
+
+/* Safe-area padding for punch-holes, notches & gesture bars */
+.topbar {
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-left: max(clamp(16px, 3.5vw, 44px), env(safe-area-inset-left));
+  padding-right: max(clamp(16px, 3.5vw, 44px), env(safe-area-inset-right));
+}
+
+.stage {
+  padding-left: max(clamp(16px, 3.5vw, 48px), env(safe-area-inset-left));
+  padding-right: max(clamp(16px, 3.5vw, 48px), env(safe-area-inset-right));
+  padding-bottom: max(72px, env(safe-area-inset-bottom));
+}
+
+/* Crisp D-pad / keyboard focus ring for Smart TVs & accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+/* Minimum touch target height on touchscreens */
+@media (pointer: coarse) {
+  .tab,
+  .filter-btn,
+  .radar-btn,
+  .icon-chip,
+  .check-cycle-btn,
+  .ending-done-btn {
+    min-height: 40px;
+  }
+}
+
+/* Foldables (Z Fold 8 Ultra unfolded) & Tablets */
+@media (min-width: 768px) and (max-width: 1180px) {
+  .hero-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .calc-layout {
+    grid-template-columns: minmax(260px, 310px) minmax(0, 1fr);
+  }
+}
+
+/* Smart TVs & 4K Wide Displays (comfortable overscan + scaled UI) */
+@media (min-width: 1920px) {
+  html {
+    font-size: 18px;
+  }
+
+  .stage {
+    max-width: 1760px;
+    padding: 48px 72px 96px;
+  }
+}
+
+/* Narrow phones (Realme Note 9, Nord 4, S26/S27 Ultra, OnePlus 15/16) */
+@media (max-width: 520px) {
+  .hero-title {
+    font-size: clamp(2.1rem, 10vw, 2.8rem);
+  }
+
+  .hero-countdown-value {
+    font-size: 1.95rem;
+  }
+
+  .topbar-actions {
+    gap: 5px;
+  }
+
+  .urgent-hero-thumb-wrap {
+    width: 72px;
+    height: 48px;
+  }
+
+  .items-grid {
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  }
+
+  .view-switcher {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .view-tab {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+  }
+
+  .view-tab-inner {
+    justify-content: center;
+  }
+}
+
+/* ============================================================
+   COMPACT PHONE WIDGET VIEW (`?view=widget`)
+   ============================================================ */
+
+.widget-shell {
+  min-height: 100vh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+    max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  background: radial-gradient(circle at 20% 10%, #141e38, #05070c 68%);
+}
+
+.widget-card {
+  width: min(440px, 100%);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(10, 14, 26, 0.9);
+  backdrop-filter: blur(20px);
+  padding: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.widget-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.widget-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #f0c36d;
+}
+
+.widget-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f8fafc;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.widget-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.widget-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-left: 3px solid #38bdf8;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.widget-row.is-critical {
+  border-color: rgba(248, 113, 113, 0.5);
+  background: rgba(220, 38, 38, 0.12);
+}
+
+.widget-row-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.widget-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.widget-row-name {
+  font-size: 0.88rem;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.widget-row-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.widget-timer {
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #fbbf24;
+}
+
+.widget-timer.crit {
+  color: #f87171;
+}
+
+.widget-check-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.widget-empty {
+  text-align: center;
+  padding: 20px 10px;
+  color: #6ee7b7;
+  font-size: 0.9rem;
+}

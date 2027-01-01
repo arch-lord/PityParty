@@ -1,3 +1,7 @@
+import { motion } from "framer-motion";
+import { Check } from "lucide-react";
+import { makeChecklistKey } from "../hooks/useChecklist";
+import { handleCardTiltMove, resetCardTilt } from "../utils/cardEffects";
 import { getTimeRemaining } from "../utils/countdown";
 import { getEventStatus } from "../utils/eventStatus";
 import { formatDateTime } from "../utils/formatDateTime";
@@ -8,7 +12,15 @@ import SmartImage from "./SmartImage";
 
 const ENDGAME_FALLBACK = "/images/fallbacks/endgame-fallback.svg";
 
-export default function RecurringList({ items, resetHour, resetMinute }) {
+export default function RecurringList({
+  gameId,
+  items,
+  resetHour,
+  resetMinute,
+  onSelect,
+  isDone,
+  toggleDone,
+}) {
   if (!items || items.length === 0) {
     return (
       <section className="section">
@@ -20,18 +32,41 @@ export default function RecurringList({ items, resetHour, resetMinute }) {
 
   return (
     <section className="section">
-      <h3>Endgame &amp; Recurring</h3>
+      <h3>
+        Endgame &amp; Recurring{" "}
+        <span className="section-count">{items.length}</span>
+      </h3>
       <div className="card-grid">
         {items.map((content, index) => {
           const status =
             content.start && content.end
               ? getEventStatus(content.start, content.end)
               : null;
+          const checkKey = makeChecklistKey(gameId, "endgame", content);
+          const done = isDone?.(checkKey) || false;
+          const hoursLeft =
+            content.end && status === "ACTIVE"
+              ? (new Date(content.end).getTime() - Date.now()) / 3600000
+              : Infinity;
+          const endingSoon = status === "ACTIVE" && !done && hoursLeft <= 72;
 
           return (
-            <div
-              className="recurring-card"
+            <motion.div
+              className={`recurring-card spotlight-card tilt-card reveal-card is-clickable ${
+                done ? "is-done" : ""
+              } ${endingSoon ? "is-urgent" : ""}`}
               key={`${content.name}-${content.start || index}`}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{
+                duration: 0.42,
+                delay: Math.min(index, 6) * 0.05,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              onMouseMove={handleCardTiltMove}
+              onMouseLeave={resetCardTilt}
+              onClick={() => onSelect?.(content)}
               style={
                 content.color ? { borderLeftColor: content.color } : undefined
               }
@@ -50,11 +85,21 @@ export default function RecurringList({ items, resetHour, resetMinute }) {
                   {content.icon ? `${content.icon} ` : ""}
                   {content.name}
                 </h4>
-                {status && (
-                  <span className={`status-badge status-${status.toLowerCase()}`}>
-                    {status}
-                  </span>
-                )}
+                <div className="tag-row">
+                  {endingSoon && (
+                    <span className="status-badge status-urgent">
+                      ENDING SOON
+                    </span>
+                  )}
+                  {done && (
+                    <span className="status-badge status-done">DONE</span>
+                  )}
+                  {status && !done && !endingSoon && (
+                    <span className={`status-badge status-${status.toLowerCase()}`}>
+                      {status}
+                    </span>
+                  )}
+                </div>
               </div>
 
               {content.type === "weekly" && content.resetWeekday !== undefined && (
@@ -95,7 +140,20 @@ export default function RecurringList({ items, resetHour, resetMinute }) {
               {content.description && (
                 <p className="item-desc">{content.description}</p>
               )}
-            </div>
+
+              {toggleDone && (
+                <button
+                  className={`check-cycle-btn ${done ? "checked" : ""}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleDone(checkKey);
+                  }}
+                >
+                  <Check size={14} />
+                  <span>{done ? "Completed This Cycle" : "Mark Cycle Done"}</span>
+                </button>
+              )}
+            </motion.div>
           );
         })}
       </div>

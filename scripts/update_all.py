@@ -5,10 +5,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import update_genshin
+import update_genshin_items
 import update_wuwa
 
 UPDATERS = [
     ("Genshin Impact", update_genshin.main),
+    ("Genshin Items & Calculator", update_genshin_items.main),
     ("Wuthering Waves", update_wuwa.main),
 ]
 

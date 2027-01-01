@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+import { handleCardTiltMove, resetCardTilt } from "../utils/cardEffects";
 import { getTimeRemaining } from "../utils/countdown";
 import { getEventStatus } from "../utils/eventStatus";
 import { formatDateTime } from "../utils/formatDateTime";
@@ -17,7 +19,7 @@ function capitalize(str) {
   return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
-export default function BannerList({ banners, filter }) {
+export default function BannerList({ banners, filter, onSelect }) {
   const withStatus = (banners || []).map((banner) => ({
     ...banner,
     status: getEventStatus(banner.start, banner.end),
@@ -39,9 +41,20 @@ export default function BannerList({ banners, filter }) {
       ) : (
         <div className="card-grid">
           {filtered.map((banner, index) => (
-            <div
-              className="banner-card"
+            <motion.div
+              className="banner-card spotlight-card tilt-card reveal-card is-clickable"
               key={`${banner.name}-${banner.start || index}`}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{
+                duration: 0.42,
+                delay: Math.min(index, 6) * 0.04,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              onMouseMove={handleCardTiltMove}
+              onMouseLeave={resetCardTilt}
+              onClick={() => onSelect?.(banner)}
               style={
                 banner.color ? { borderLeftColor: banner.color } : undefined
               }
@@ -115,12 +128,14 @@ export default function BannerList({ banners, filter }) {
                     href={banner.url}
                     target="_blank"
                     rel="noreferrer"
+                    onClick={(e) => e.stopPropagation()}
                   >
-                    Official Announcement ↗
+                    Official Announcement{" "}
+                    <span className="link-arrow" aria-hidden="true">↗</span>
                   </a>
                 )}
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       )}

@@ -1,0 +1,532 @@
+/* ============================================================
+   MICRO-INTERACTIONS: Spotlight, Scroll Reveal, Live Dots,
+   Tactile Presses, Link Arrows & Top Scroll Progress Bar
+   ============================================================ */
+
+/* Top ultra-thin scroll progress hairline */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 100;
+  background: transparent;
+  pointer-events: none;
+}
+
+.scroll-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 12px var(--glow);
+  transition: width 0.08s linear;
+}
+
+/* Mouse-tracking radial spotlight glow on cards */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--accent) 18%, transparent),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Soft light sheen sweep across card thumbnails on hover */
+.banner-thumb-wrap,
+.endgame-thumb-wrap,
+.event-thumb-wrap {
+  position: relative;
+}
+
+.banner-thumb-wrap::after,
+.endgame-thumb-wrap::after,
+.event-thumb-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.16) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.banner-card:hover .banner-thumb-wrap::after,
+.recurring-card:hover .endgame-thumb-wrap::after,
+.event-card:hover .event-thumb-wrap::after {
+  transform: translateX(120%);
+}
+
+/* Scroll-triggered reveal handled natively by Framer Motion (cards never stick at opacity: 0) */
+.reveal-card {
+  opacity: 1;
+  transition:
+    background 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.reveal-card:hover {
+  transform: translateY(-3px);
+}
+
+/* Live pulsing status dot inside ACTIVE badge */
+.status-active {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-active::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+  animation: liveDotPulse 2s ease-out infinite;
+}
+
+.status-upcoming {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-upcoming::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fbbf24;
+  opacity: 0.9;
+}
+
+/* Tactile press feedback on interactive controls */
+.tab:active,
+.filter-btn:active,
+.source-badge:active {
+  transform: scale(0.96);
+}
+
+/* Subtle active underline pulse on tabs */
+.tab {
+  position: relative;
+  overflow: hidden;
+}
+
+.tab::after {
+  content: "";
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--accent-2);
+  transform: scaleX(0);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tab:hover::after {
+  transform: scaleX(1);
+}
+
+.tab.active::after {
+  background: rgba(11, 15, 20, 0.45);
+  transform: scaleX(1);
+}
+
+/* Smooth animated link arrow nudge */
+.official-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.official-link .link-arrow {
+  display: inline-block;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.official-link:hover .link-arrow {
+  transform: translate(3px, -2px);
+}
+
+/* Subtle underline draw on source badge */
+.source-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.source-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 8px var(--accent-2);
+  animation: liveDotPulse 2.6s ease-out infinite;
+}
+
+/* Subtle tabular numbers so countdown digits never jitter horizontally */
+.stat-value,
+.reset-timer,
+.event-timer,
+.upcoming-timer,
+.kame-pct {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes liveDotPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+  70%  { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+
+.app.motion-paused .reveal-card {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+.app.motion-paused .status-active::before,
+.app.motion-paused .source-badge::before,
+.app.motion-paused .clock-dot {
+  animation: none !important;
+}
+
+.app.motion-paused .banner-thumb-wrap::after,
+.app.motion-paused .endgame-thumb-wrap::after,
+.app.motion-paused .event-thumb-wrap::after {
+  display: none;
+}
+
+/* ============================================================
+   AWWWARDS-TIER LAYER: Interactive Canvas, Custom Cursor,
+   HUD Corner Reticles, Live Ticker & 3D Tilt Cards
+   ============================================================ */
+
+.interactive-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ============================================================
+   BOOT SEQUENCE OVERLAY (0.9s crisp intro wipe on first load)
+   ============================================================ */
+
+.boot-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: #05070c;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.boot-overlay.is-exiting {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.boot-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.boot-wordmark {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  color: #f8fafc;
+}
+
+.boot-wordmark span {
+  color: var(--accent);
+}
+
+.boot-bar {
+  width: min(260px, 70vw);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.boot-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 14px var(--accent);
+  animation: bootFill 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.boot-sub {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  color: #94a3b8;
+}
+
+@keyframes bootFill {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+/* Brackets around PITYPARTY wordmark */
+.hud-bracket {
+  color: var(--accent);
+  font-weight: 400;
+  margin: 0 8px;
+  opacity: 0.72;
+  transition: margin 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.app-header:hover .hud-bracket {
+  margin: 0 14px;
+  opacity: 1;
+}
+
+.mono-accent {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--accent-2);
+}
+
+.scramble-heading {
+  letter-spacing: 0.02em;
+}
+
+/* Precision HUD corner reticles on main frame */
+.hud-frame {
+  position: relative;
+}
+
+.hud-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--accent);
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: 5;
+  transition: width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+}
+
+.hud-frame:hover .hud-corner {
+  width: 24px;
+  height: 24px;
+  opacity: 1;
+}
+
+.hud-corner.tl { top: -1px; left: -1px; border-right: 0; border-bottom: 0; border-top-left-radius: 10px; }
+.hud-corner.tr { top: -1px; right: -1px; border-left: 0; border-bottom: 0; border-top-right-radius: 10px; }
+.hud-corner.bl { bottom: -1px; left: -1px; border-right: 0; border-top: 0; border-bottom-left-radius: 10px; }
+.hud-corner.br { bottom: -1px; right: -1px; border-left: 0; border-top: 0; border-bottom-right-radius: 10px; }
+
+/* Seamless live event/banner ticker strip */
+.live-ticker {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 22px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(5, 8, 15, 0.7);
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+}
+
+.ticker-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #0b0f14;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.ticker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0b0f14;
+  animation: liveDotPulse 1.8s ease-out infinite;
+}
+
+.ticker-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.ticker-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: tickerScroll 34s linear infinite;
+}
+
+.live-ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  white-space: nowrap;
+  font-size: 0.82rem;
+}
+
+.ticker-kind {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent-2);
+}
+
+.ticker-name {
+  color: #e2e8f0;
+  font-weight: 500;
+}
+
+.ticker-sep {
+  color: var(--accent);
+  opacity: 0.65;
+  margin-left: 8px;
+}
+
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* 3D perspective tilt on banner & endgame cards */
+.tilt-card {
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.16s ease-out, background 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.tilt-card:hover {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
+}
+
+/* Dual-layer Awwwards cursor (desktop fine pointer only) */
+@media (pointer: fine) {
+  .cursor-dot,
+  .cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.2s ease, width 0.22s cubic-bezier(0.22, 1, 0.36, 1), height 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease;
+    will-change: transform;
+  }
+
+  .cursor-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-2);
+    box-shadow: 0 0 10px var(--accent-2);
+  }
+
+  .cursor-ring {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid color-mix(in srgb, var(--accent) 75%, transparent);
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
+  }
+
+  .cursor-ring.is-hover {
+    width: 52px;
+    height: 52px;
+    border-color: var(--accent-2);
+    background: color-mix(in srgb, var(--accent-2) 10%, transparent);
+  }
+
+  .cursor-ring.is-down {
+    width: 24px;
+    height: 24px;
+  }
+
+  .cursor-dot.is-hover {
+    background: #fff;
+  }
+}
+
+@media (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+}
+
+.app.motion-paused .ticker-track {
+  animation: none !important;
+}
+
+.app.motion-paused .tilt-card,
+.app.motion-paused .reveal-card.tilt-card.is-visible,
+.app.motion-paused .reveal-card.tilt-card.is-visible:hover {
+  transform: none !important;
+}
+
+.app.motion-paused .cursor-dot,
+.app.motion-paused .cursor-ring {
+  display: none !important;
+}

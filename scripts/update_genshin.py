@@ -239,6 +239,74 @@ def resolve_event_image(filename):
     return EVENTS_IMAGE_BASE + urllib.parse.quote(filename)
 
 
+def ensure_monthly_endgame(recurring_items, now):
+    """
+    Guarantee that Imaginarium Theater (1st -> 1st) and Spiral Abyss
+    (16th -> 16th) always show their active cycle even when paimon-moe
+    hasn't pushed the new month's timeline.js yet.
+    """
+    def has_active(target_name):
+        for r in recurring_items:
+            if r["name"].lower() == target_name.lower():
+                s = parse_iso(r.get("start"))
+                e = parse_iso(r.get("end"))
+                if s and e and s <= now < e:
+                    return True
+        return False
+
+    def next_month(year, month):
+        return (year + 1, 1) if month == 12 else (year, month + 1)
+
+    def prev_month(year, month):
+        return (year - 1, 12) if month == 1 else (year, month - 1)
+
+    # 1. Imaginarium Theater: resets on the 1st of every month at 04:00 UTC+8
+    if not has_active("Imaginarium Theater"):
+        if now.day == 1 and now.hour < 4:
+            sy, sm = prev_month(now.year, now.month)
+        else:
+            sy, sm = now.year, now.month
+        ey, em = next_month(sy, sm)
+        start_dt = datetime(sy, sm, 1, 4, 0, 0, tzinfo=CST_OFFSET)
+        end_dt = datetime(ey, em, 1, 4, 0, 0, tzinfo=CST_OFFSET)
+        recurring_items.append(
+            {
+                "name": "Imaginarium Theater",
+                "icon": RECURRING_ICONS["imaginarium theater"],
+                "type": "season",
+                "start": start_dt.isoformat(timespec="seconds"),
+                "end": end_dt.isoformat(timespec="seconds"),
+                "color": "#777df3",
+                "description": "Monthly reset cycle (schedule auto-generated until paimon.moe publishes this month's lineup).",
+                "image": RECURRING_STATIC_IMAGES["imaginarium theater"],
+            }
+        )
+
+    # 2. Spiral Abyss: resets on the 16th of every month at 04:00 UTC+8
+    if not has_active("Spiral Abyss"):
+        if now.day < 16 or (now.day == 16 and now.hour < 4):
+            sy, sm = prev_month(now.year, now.month)
+        else:
+            sy, sm = now.year, now.month
+        ey, em = next_month(sy, sm)
+        start_dt = datetime(sy, sm, 16, 4, 0, 0, tzinfo=CST_OFFSET)
+        end_dt = datetime(ey, em, 16, 4, 0, 0, tzinfo=CST_OFFSET)
+        recurring_items.append(
+            {
+                "name": "Spiral Abyss",
+                "icon": RECURRING_ICONS["spiral abyss"],
+                "type": "season",
+                "start": start_dt.isoformat(timespec="seconds"),
+                "end": end_dt.isoformat(timespec="seconds"),
+                "color": "#4299E1",
+                "description": "Monthly reset cycle (schedule auto-generated until paimon.moe publishes this month's blessing).",
+                "image": RECURRING_STATIC_IMAGES["spiral abyss"],
+            }
+        )
+
+    return recurring_items
+
+
 def build_genshin_data():
     timeline_js = get_text(TIMELINE_URL)
     banners_dual_js = get_text(BANNERS_DUAL_URL)
@@ -304,8 +372,11 @@ def build_genshin_data():
         )
 
     # Keep active + upcoming + recently ended (last 14 days) so UI stays relevant
+    recurring_kept = ensure_monthly_endgame(
+        filter_recent_and_active(recurring, now, max_ended_days=0), now
+    )
     recurring_kept = sorted(
-        filter_recent_and_active(recurring, now, max_ended_days=0),
+        recurring_kept,
         key=lambda x: (x["name"], x["start"]),
     )
     banners_kept = sorted(

@@ -1,6 +1,7 @@
 export const GAME_THEMES = {
   genshin: {
     id: "genshin",
+    shortName: "Genshin",
     label: "Celestial Astral",
     badge: "✦ Medieval Magic",
     particles: ["✦", "✧", "⋆", "✵", "✦", "✧", "⋆", "✦"],
@@ -10,6 +11,7 @@ export const GAME_THEMES = {
   },
   wuwa: {
     id: "wuwa",
+    shortName: "WuWa",
     label: "Tacet Frequency",
     badge: "◈ Sci-Fi Tactical",
     particles: ["▸", "◇", "▪", "⬡", "◈", "▸", "◇", "▪"],
@@ -19,6 +21,7 @@ export const GAME_THEMES = {
   },
   nte: {
     id: "nte",
+    shortName: "NTE",
     label: "Neon Kowloon",
     badge: "⚡ Hong Kong Rain",
     particles: ["│", "│", "│", "│", "│", "│", "│", "│"],
@@ -28,6 +31,7 @@ export const GAME_THEMES = {
   },
   wwm: {
     id: "wwm",
+    shortName: "WWM",
     label: "Ink & Jianghu",
     badge: "印 Ancient China",
     particles: ["竹", "墨", "风", "云", "・", "・", "・", "・"],
@@ -37,6 +41,7 @@ export const GAME_THEMES = {
   },
   "silver-palace": {
     id: "silver-palace",
+    shortName: "Silver Palace",
     label: "Clockwork Gaslight",
     badge: "⚙ Victorian",
     particles: ["⚙", "✦", "⚙", "◆", "✧", "⚙", "◆", "✦"],
@@ -46,6 +51,7 @@ export const GAME_THEMES = {
   },
   ananta: {
     id: "ananta",
+    shortName: "Ananta",
     label: "Hyper Urban",
     badge: "★ Urban Pop",
     particles: ["★", "▲", "●", "✦", "★", "▲", "●", "✦"],
@@ -55,6 +61,7 @@ export const GAME_THEMES = {
   },
   dna: {
     id: "dna",
+    shortName: "DNA",
     label: "Abyssal Rift",
     badge: "❖ Dark Fantasy",
     particles: ["❖", "·", "✦", "·", "❖", "·", "✦", "·"],

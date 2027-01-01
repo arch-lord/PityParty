@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+import { handleSpotlightMove } from "../utils/cardEffects";
 import { getTimeRemaining } from "../utils/countdown";
 import { getEventStatus } from "../utils/eventStatus";
 import { formatDateTime } from "../utils/formatDateTime";
@@ -16,7 +18,7 @@ const CATEGORY_LABELS = {
   "web-event": "Web Event",
 };
 
-export default function EventList({ events, filter, theme }) {
+export default function EventList({ events, filter, theme, onSelect }) {
   const withStatus = (events || []).map((event) => ({
     ...event,
     status: getEventStatus(event.start, event.end),
@@ -42,10 +44,22 @@ export default function EventList({ events, filter, theme }) {
             CATEGORY_LABELS[event.category] || event.category || "Event";
 
           return (
-            <div
-              className="event-card"
+            <motion.div
+              className="event-card spotlight-card reveal-card is-clickable"
               key={`${event.name}-${event.start || index}`}
-              style={event.color ? { borderLeftColor: event.color } : undefined}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{
+                duration: 0.42,
+                delay: Math.min(index, 6) * 0.045,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              onMouseMove={handleSpotlightMove}
+              onClick={() => onSelect?.(event)}
+              style={
+                event.color ? { borderLeftColor: event.color } : undefined
+              }
             >
               <div className="card-top">
                 <h4>{event.name}</h4>
@@ -105,8 +119,10 @@ export default function EventList({ events, filter, theme }) {
                       href={event.url}
                       target="_blank"
                       rel="noreferrer"
+                      onClick={(e) => e.stopPropagation()}
                     >
-                      Official Details ↗
+                      Official Details{" "}
+                      <span className="link-arrow" aria-hidden="true">↗</span>
                     </a>
                   )}
                 </div>
@@ -115,7 +131,7 @@ export default function EventList({ events, filter, theme }) {
                   <DynamicBeamBar percent={progress.percent} theme={theme} />
                 )}
               </div>
-            </div>
+            </motion.div>
           );
         })
       )}

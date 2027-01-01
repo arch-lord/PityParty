@@ -1,0 +1,49 @@
+{
+  "name": "PityParty — Game Version, Banner & Event Radar",
+  "short_name": "PityParty",
+  "description": "Live version, banner, event, endgame checklist, items & calculator tracker for Genshin Impact, Wuthering Waves, and more.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "window-controls-overlay"],
+  "orientation": "any",
+  "background_color": "#05070c",
+  "theme_color": "#0a0f24",
+  "categories": ["games", "utilities", "entertainment"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ending Soon (7D)",
+      "short_name": "7D Radar",
+      "description": "View all events, banners & endgame ending within 7 days across all games",
+      "url": "./?view=ending-soon",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Ending Soon Widget",
+      "short_name": "Widget",
+      "description": "Compact phone widget view for upcoming deadlines",
+      "url": "./?view=widget",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
